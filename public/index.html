@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b14">
+  <meta name="description" content="FILMSTOOR — tempat menonton koleksi film pilihan.">
+  <title>FILMSTOOR — Movie Space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">F</span><span>FILM<span class="brand-light">STOOR</span></span></a>
+    <nav><a class="nav-link active" href="#beranda">Beranda</a><a class="nav-link" href="#koleksi">Koleksi</a></nav>
+    <button class="admin-open" id="openAdmin"><span>＋</span> Upload Film</button>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> YOUR PERSONAL MOVIE SPACE</div>
+        <h1>Cerita hebat.<br><span>Putar kapan saja.</span></h1>
+        <p>Temukan dan nikmati koleksi video pilihan dalam satu tempat. Pilih film, duduk santai, dan mulai menonton.</p>
+        <a class="primary-btn" href="#koleksi">Jelajahi koleksi <span>↗</span></a>
+        <div class="hero-meta"><span><i></i> Streaming online</span><span>•</span><span>Update koleksi berkala</span></div>
+      </div>
+      <div class="hero-art" aria-label="Ilustrasi layar film">
+        <div class="poster-back"></div><div class="poster-main">
+          <div class="poster-orbit"></div><div class="poster-sun"></div>
+          <div class="poster-caption"><small>THE NEXT FRAME</small><strong>YOUR<br>STORY.</strong></div>
+          <div class="poster-bottom"><span>FILMSTOOR ORIGINALS</span><span>01 / 24</span></div>
+        </div>
+        <div class="floating-chip">▶ &nbsp; READY TO PLAY</div>
+      </div>
+    </section>
+
+    <section class="collection section" id="koleksi">
+      <div class="section-heading">
+        <div><div class="eyebrow">PILIHAN UNTUKMU</div><h2>Koleksi film</h2><p class="muted">Semua video yang tersedia di FILMSTOOR.</p></div>
+        <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Cari judul film..." aria-label="Cari film"></div>
+      </div>
+      <div class="filters" id="filters"><button class="filter active" data-category="Semua">Semua</button></div>
+      <div class="movie-grid" id="movieGrid"><div class="empty-state"><div class="loader"></div><p>Memuat koleksi film...</p></div></div>
+    </section>
+    <section class="upload-banner">
+      <div><div class="eyebrow">PUNYA VIDEO SENDIRI?</div><h2>Tambahkan cerita<br>ke dalam koleksi.</h2><p>Admin dapat mengunggah video milik sendiri untuk ditonton pengunjung.</p></div>
+      <button class="primary-btn" id="bannerUpload">Upload video <span>↗</span></button>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">F</span><span>FILM<span class="brand-light">STOOR</span></span></a><p>© <span id="year"></span> FILMSTOOR. Bagikan hanya video yang kamu miliki atau berizin.</p><span class="footer-note">MADE FOR MOVIE LOVERS</span></footer>
+
+  <div class="modal hidden" id="playerModal" role="dialog" aria-modal="true" aria-label="Pemutar film">
+    <div class="modal-backdrop" data-close="player"></div>
+    <div class="player-panel"><button class="close-btn" data-close="player" aria-label="Tutup">×</button><video id="videoPlayer" controls playsinline></video><div class="player-info"><div><span class="eyebrow">NOW PLAYING</span><h2 id="playerTitle"></h2><p id="playerDescription"></p></div></div></div>
+  </div>
+
+  <div class="modal hidden" id="adminModal" role="dialog" aria-modal="true" aria-label="Upload film">
+    <div class="modal-backdrop" data-close="admin"></div>
+    <div class="form-panel">
+      <button class="close-btn" data-close="admin" aria-label="Tutup">×</button>
+      <div class="eyebrow">ADMIN AREA</div><h2>Upload film</h2><p class="muted">Isi detail video yang ingin ditambahkan ke koleksi.</p>
+      <form id="uploadForm">
+        <label>Password admin<input type="password" id="adminPassword" required autocomplete="current-password" placeholder="Masukkan password admin"></label>
+        <label>Judul film<input name="title" required maxlength="100" placeholder="Contoh: Perjalanan Senja"></label>
+        <label>Kategori<select name="category"><option>Film pendek</option><option>Dokumenter</option><option>Animasi</option><option>Musik</option><option>Edukasi</option><option>Lainnya</option></select></label>
+        <label>Deskripsi<textarea name="description" rows="3" maxlength="1000" placeholder="Ceritakan sedikit tentang video ini..."></textarea></label>
+        <label>URL poster (opsional)<input name="poster" type="url" placeholder="https://..."></label>
+        <label class="file-drop"><span class="file-icon">⇧</span><strong id="fileLabel">Pilih file video</strong><small>MP4, WebM, OGG, atau MOV · Maksimal 2 GB</small><input type="file" name="video" id="videoFile" accept="video/mp4,video/webm,video/ogg,video/quicktime" required></label>
+        <div class="progress hidden" id="progress"><div id="progressBar"></div></div>
+        <button class="primary-btn submit-btn" type="submit" id="submitUpload">Publikasikan film <span>↗</span></button>
+        <p class="form-message" id="formMessage" role="status"></p>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
